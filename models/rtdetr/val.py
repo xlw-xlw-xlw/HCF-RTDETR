@@ -136,12 +136,11 @@ class RTDETRValidator(DetectionValidator):
 
     @staticmethod
     def _rgb(imgs):
-        """双模态输入为6通道(RGB+红外),画图只用前3通道(RGB)。
-        如果发现出来的是红外图,把 imgs[:, :3] 改成 imgs[:, 3:] 即可。"""
+        
         return imgs[:, :3] if imgs.shape[1] > 3 else imgs
 
     def plot_val_samples(self, batch, ni):
-        """保存每个 batch 的真值(GT)图。出错只打印不中断。"""
+        
         from ultralytics.utils.plotting import plot_images
         try:
             fname = self.save_dir / f"val_batch{ni}_labels.jpg"
@@ -162,10 +161,10 @@ class RTDETRValidator(DetectionValidator):
             traceback.print_exc()
 
     def plot_predictions(self, batch, preds, ni):
-        """保存每个 batch 的预测图。RTDETR 每张输出300框,画图前先按置信度过滤。"""
+        
         from ultralytics.utils.plotting import plot_images, output_to_target
         try:
-            vis_conf = 0.25  # 可视化阈值:框太多调高,漏检调低(只影响画图,不影响指标)
+            vis_conf = 0.25  
             preds_show = [p[p[:, 4] > vis_conf] for p in preds]
             fname = self.save_dir / f"val_batch{ni}_pred.jpg"
             plot_images(
