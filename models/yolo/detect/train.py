@@ -123,7 +123,7 @@ class DetectionTrainer(BaseTrainer):
     def plot_training_samples(self, batch, ni):
         """Plots training samples with their annotations."""
         plot_images(
-            images=batch["img"][:, :3], # 先画RGB图像
+            images=batch["img"][:, :3], 
             batch_idx=batch["batch_idx"],
             cls=batch["cls"].squeeze(-1),
             bboxes=batch["bboxes"],
@@ -132,7 +132,7 @@ class DetectionTrainer(BaseTrainer):
             on_plot=self.on_plot,
         )
         if batch['img'].size(1) > 3:
-            plot_images(images=batch['img'][:, 3:], # 再画IR图像
+            plot_images(images=batch['img'][:, 3:],
                         batch_idx=batch['batch_idx'],
                         cls=batch['cls'].squeeze(-1),
                         bboxes=batch['bboxes'],
