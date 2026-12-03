@@ -49,7 +49,7 @@ backbone:
   - [25, 2, Blocks, [512, BasicBlock, 5, False]]       # 26 
   - [24, 2, Blocks, [512, BasicBlock, 5, False]]       # 27 
 
-  # ======================== 层级融合模块 ========================
+  
  
 
   - [[20, 19], 1, P3ShallowFusion, [256]]              # 28 
