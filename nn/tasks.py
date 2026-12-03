@@ -1013,14 +1013,14 @@ def parse_model(d, ch, verbose=True):  # model_dict, input_channels(3)
             ConvNormLayer,
         }:
             c1, c2 = ch[f], args[0]
-            if c2 != nc:  # if c2 not equal to number of classes (i.e. for Classify() output)
+            if c2 != nc:  
                 c2 = make_divisible(min(c2, max_channels) * width, 8)
             if m is C2fAttn:
                 args[1] = make_divisible(min(args[1], max_channels // 2) * width, 8)  # embed channels
                 args[2] = int(
                     max(round(min(args[2], max_channels // 2 // 32)) * width, 1) if args[2] > 1 else args[2]
-                )  # num heads
-            # args = [c1, c2, *args[1:]]  # 这行原始代码需注释
+                )  
+            
             if m is Blocks:
                 if args[1][:10] in 'BottleNeck':
                     c1, c2 = ch[f], args[0] * 4
@@ -1078,15 +1078,15 @@ def parse_model(d, ch, verbose=True):  # model_dict, input_channels(3)
             c2 = args[0] if args else c1
             args = [c1, c2] + list(args[1:]) if len(args) > 1 else [c1, c2]
         elif m in {CrackCFT_P2, CrackCFT_P3, CrackCFT_P4}:
-            # f = [vis_idx, ir_idx]，取第一个输入的通道数
+            
             c2 = ch[f[0]] if isinstance(f, list) else ch[f]
             args = [c2]
 
-        # Add2 模块
+        
         elif m is Add2:
-            # f = [src_idx, cft_idx]，取第一个输入的通道数
+            
             c2 = ch[f[0]] if isinstance(f, list) else ch[f]
-            args = [c2, args[1]]  # args[1] 是 index (0 或 1)
+            args = [c2, args[1]]  
 
         elif m is RTDETRDecoder:  # special case, channels arg must be passed in index 1
             args.insert(1, [ch[x] for x in f])
