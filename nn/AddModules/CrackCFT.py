@@ -71,12 +71,7 @@ class CrackTransformerBlock(nn.Module):
                 nn.init.zeros_(m.bias)
 
     def forward(self, x):
-        """
-        Args:
-            x: [B, N, C] - token序列
-        Returns:
-            out: [B, N, C]
-        """
+        
         bs, n, c = x.shape
 
         
