@@ -50,16 +50,7 @@ backbone:
   - [24, 2, Blocks, [512, BasicBlock, 5, False]]       # 27 
 
   # ======================== 层级融合模块 ========================
-  # 融合模块输入顺序: [IR, VIS] (红外在前，可见光在后)
-  #
-  # P3ShallowFusion: IR缺浅层裂纹 → VIS补充IR
-  #   输入: [IR_P3'(20), VIS_P3'(19)] → 输出: 256ch
-  #
-  # P4MidFusion: 双向互补
-  #   输入: [IR_P4'(25), VIS_P4'(24)] → 输出: 512ch
-  #
-  # P5DeepFusion: VIS缺深层裂纹 → IR补充VIS
-  #   输入: [IR_P5(26), VIS_P5(27)] → 输出: 1024ch
+ 
 
   - [[20, 19], 1, P3ShallowFusion, [256]]              # 28 
   - [[25, 24], 1, P4MidFusion, [512]]                  # 29 
