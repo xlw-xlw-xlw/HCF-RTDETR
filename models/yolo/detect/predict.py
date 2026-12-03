@@ -36,13 +36,13 @@ class DetectionPredictor(BasePredictor):
 
         results = []
         ir_result = []
-        # 稍微有点不一样
+        
         for pred, orig_img, img_path in zip(preds, orig_imgs, self.batch[0]):
-            # 先推理可见光
-            orig_img = orig_img[..., 3:]    # 此时传入进来的im0的前三通道是红外，后三通道是可见光
+            
+            orig_img = orig_img[..., 3:]    
             pred[:, :4] = ops.scale_boxes(img.shape[2:], pred[:, :4], orig_img.shape)
             results.append(Results(orig_img, path=img_path, names=self.model.names, boxes=pred))
-             # 再推理红外
+             
             ir_path = img_path.split('images')
             ir_path = str(ir_path[0] + 'image' + ir_path[1])
             if img_path.shape[-1] >= 4:
