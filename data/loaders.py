@@ -334,7 +334,7 @@ class LoadImagesAndVideos:
             path = self.files[self.count]
             
             
-            # 获取红外图像的路径
+            
             ir_path = path.split('images')
             ir_path = str(ir_path[0] + 'image' + ir_path[1])
             
@@ -367,8 +367,7 @@ class LoadImagesAndVideos:
                         self._new_video(self.files[self.count])
             else:
                 self.mode = "image"
-                # im0 = cv2.imread(path)  # BGR
-                # 如果ch小于4，说明是可见光图像，否则是红外图像和可见光的合并图像
+                
                 im0 = cv2.imread(path) if self.hyp.ch < 4 else cv2.merge((cv2.imread(ir_path), cv2.imread(path)))
                 
                 if im0 is None:
