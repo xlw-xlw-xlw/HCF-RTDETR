@@ -77,12 +77,7 @@ class P3ShallowFusion(nn.Module):
         )
 
     def forward(self, x):
-        """
-        Args:
-            x: [ir_feat, vis_feat] 或 tensor
-        Returns:
-            fused: 融合特征
-        """
+        
         if isinstance(x, (list, tuple)):
             ir_feat, vis_feat = x[0], x[1]
         else:
@@ -271,7 +266,7 @@ class P4MidFusion(nn.Module):
 
        
         combined = torch.cat([ir_feat, vis_feat], dim=1)
-        depth_map = self.depth_estimator(combined)  # 1=深层, 0=浅层
+        depth_map = self.depth_estimator(combined)  
 
         
         ir_guided = ir_feat * (vis_sal * (1 - depth_map) + depth_map)
