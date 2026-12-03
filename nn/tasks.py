@@ -1,5 +1,7 @@
 # Ultralytics YOLO 🚀, AGPL-3.0 license
-from .AddModules import *
+from .AddModules.CrackCFT import CrackCFT_P2, CrackCFT_P3, CrackCFT_P4, Add2
+from .AddModules.Hierarchicalfusion import P3ShallowFusion, P4MidFusion, P5DeepFusion
+from .AddModules.ResNet import ConvNormLayer, Blocks
 import contextlib
 import pickle
 import types
@@ -60,13 +62,8 @@ from ultralytics.nn.modules import (
     Segment,
     WorldDetect,
     v10Detect,
-    EFBlock,
-    IN,
-    Multiin,
-    CrossTransformerFusion,
-    CPCA,
-    FeatureAdd
 )
+from ultralytics.nn.modules.block import IN, Multiin
 from ultralytics.utils import DEFAULT_CFG_DICT, DEFAULT_CFG_KEYS, LOGGER, colorstr, emojis, yaml_load
 from ultralytics.utils.checks import check_requirements, check_suffix, check_yaml
 from ultralytics.utils.loss import (
@@ -1012,13 +1009,12 @@ def parse_model(d, ch, verbose=True):  # model_dict, input_channels(3)
             PSA,
             SCDown,
             C2fCIB,
-            EFBlock,
             Blocks,
             ConvNormLayer,
         }:
             c1, c2 = ch[f], args[0]
             if c2 != nc:  # if c2 not equal to number of classes (i.e. for Classify() output)
-                c2 = make_divisible(min(c2, max_channels) * width, 3) if m is EFBlock else make_divisible(min(c2, max_channels) * width, 8)
+                c2 = make_divisible(min(c2, max_channels) * width, 8)
             if m is C2fAttn:
                 args[1] = make_divisible(min(args[1], max_channels // 2) * width, 8)  # embed channels
                 args[2] = int(
@@ -1066,16 +1062,6 @@ def parse_model(d, ch, verbose=True):  # model_dict, input_channels(3)
         elif m is Multiin:
             c1 = ch[f]
             c2 = ch[f]//2
-        elif m is CrossTransformerFusion:
-            c1 = ch[f[0]]   # input channels
-            c2 = sum(ch[x] for x in f)     # output channels
-            args = [c1, *args]
-        elif m is CPCA:
-            c1 = ch[f[0]] + ch[f[1]]  # input channels
-            c2 = c1 // 2
-            args = [c1, c2]
-        elif m is FeatureAdd:
-            c2 = ch[f[0]]
         elif m is ResNetLayer:
             c2 = args[1] if args[3] else args[1] * 4
         elif m is nn.BatchNorm2d:
@@ -1091,7 +1077,7 @@ def parse_model(d, ch, verbose=True):  # model_dict, input_channels(3)
             c1 = ch[f[0]] + ch[f[1]] if isinstance(f, list) else ch[f]
             c2 = args[0] if args else c1
             args = [c1, c2] + list(args[1:]) if len(args) > 1 else [c1, c2]
-        elif m in {CrackCFT, CrackCFT_P2, CrackCFT_P3, CrackCFT_P4, CrackCFT_P5}:
+        elif m in {CrackCFT_P2, CrackCFT_P3, CrackCFT_P4}:
             # f = [vis_idx, ir_idx]，取第一个输入的通道数
             c2 = ch[f[0]] if isinstance(f, list) else ch[f]
             args = [c2]
