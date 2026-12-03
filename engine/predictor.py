@@ -260,7 +260,7 @@ class BasePredictor:
                 # Postprocess
                 with profilers[2]:
                     # self.results = self.postprocess(preds, im, im0s)
-                    # 判断ch是否大于4，如果大于4，则说明输入的图像是可见光+红外图像，需要分别返回可见光和红外的结果
+                    
                     if self.args.ch >= 4:
                         self.results, self.ir_results = self.postprocess(preds, im, im0s)
                     else:
@@ -290,10 +290,10 @@ class BasePredictor:
                             "postprocess": profilers[2].dt * 1e3 / n,
                         }
 
-                    # 先将可见光结果保存
+                    
                     if self.args.verbose or self.args.save or self.args.save_txt or self.args.show:
                         s[i] += self.write_results(i, Path(paths[i]), im[:, :3], s, self.results)
-                    # 如果红外结果不为空，则将红外结果保存
+                    
                     if self.ir_results is not None:
                         if self.args.verbose or self.args.save or self.args.save_txt or self.args.show:
                             self.write_results(i, Path(paths[i][:-4] + 'ir' + paths[i][-4:]), im[:, 3:], s, self.ir_results)
