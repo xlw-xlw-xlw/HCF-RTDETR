@@ -132,14 +132,7 @@ def similarity_form(selected_imgs):
             st.error("Select at least one image to search.")
 
 
-# def persist_reset_form():
-#    with st.form("persist_reset"):
-#        col1, col2 = st.columns([1, 1])
-#        with col1:
-#            st.form_submit_button("Reset", on_click=reset)
-#
-#        with col2:
-#            st.form_submit_button("Persist", on_click=update_state, args=("PERSISTING", True))
+
 
 
 def run_sql_query():
