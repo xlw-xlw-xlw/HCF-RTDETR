@@ -1,9 +1,10 @@
-path:
+path: /path/to/dataset
 
-train:
-train_infrared:
-val:
-test:
-# Classes
+# Infrared images are in images/. Paired visible images are in image/.
+# Each pair must have the same filename.
+train: images/train
+train_infrared: image/train
+val: images/val
+
 names:
   0: crack
